@@ -1,0 +1,379 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "hour": 23,
+              "minute": 56
+            }
+          ]
+        }
+      },
+      "name": "定期実行",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b7116523-7df3-4703-977c-a74dc5147dde"
+    },
+    {
+      "parameters": {
+        "command": "cd /home/node/scripts && cp manictime_tokens.json /tmp/manictime_tokens.json && TOKEN_FILE=/tmp/manictime_tokens.json python3 manictime_n8n.py --days-ago 0"
+      },
+      "name": "ManicTimeから当日データを取得",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "60cf93ec-51e5-4f41-97b1-0b7b43341211"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ManicTimeスクリプトの出力を取得\nconst items = $input.all();\n\nif (!items || items.length === 0) {\n  return [{ formattedManicTimeDataForAgent: \"データなし\" }];\n}\n\n// stdoutからJSONデータを取得\nlet manicTimeData;\ntry {\n  const stdout = items[0].json.stdout;\n  manicTimeData = JSON.parse(stdout);\n} catch (error) {\n  console.error(\"Failed to parse ManicTime data:\", error);\n  return [{ formattedManicTimeDataForAgent: \"データ解析エラー\" }];\n}\n\n// エラーチェック\nif (manicTimeData.error) {\n  return [{ formattedManicTimeDataForAgent: \"データ取得エラー: \" + manicTimeData.error }];\n}\n\nlet outputText = \"\";\nconst activities = manicTimeData.activities || [];\n\nif (activities.length === 0) {\n  outputText += \"指定された期間の活動記録はありませんでした。\";\n} else {\n  // 総利用時間\n  outputText += `総PC利用時間: ${manicTimeData.total_hours}時間\\n\\n`;\n  \n  // カテゴリ別統計\n  if (manicTimeData.category_stats) {\n    outputText += \"カテゴリ別利用時間:\\n\";\n    for (const [category, stats] of Object.entries(manicTimeData.category_stats)) {\n      const hours = (stats.total_seconds / 3600).toFixed(2);\n      outputText += `- ${category}: ${hours}時間 (${stats.count}回)\\n`;\n    }\n    outputText += \"\\n\";\n  }\n  \n  // アクティビティ詳細（最初の50件のみ表示）\n  outputText += \"詳細アクティビティ（最新50件）:\\n\";\n  const limitedActivities = activities.slice(0, 50);\n  for (const activity of limitedActivities) {\n    const startTime = activity.start.split(' ')[1]; // HH:MM:SS部分を取得\n    const durationSeconds = activity.duration_seconds;\n    const name = activity.name;\n    const category = activity.category;\n    \n    let durationFormatted;\n    if (durationSeconds < 60) {\n      durationFormatted = `${durationSeconds}秒間`;\n    } else {\n      const durationMinutes = Math.floor(durationSeconds / 60);\n      durationFormatted = `約${durationMinutes}分間`;\n    }\n    \n    outputText += `- ${startTime}から${durationFormatted}: [${category}] ${name}\\n`;\n  }\n  \n  // アプリ別統計（上位10個）\n  if (manicTimeData.app_stats) {\n    outputText += \"\\nアプリ別利用時間TOP10:\\n\";\n    const sortedApps = Object.entries(manicTimeData.app_stats)\n      .sort((a, b) => b[1].total_seconds - a[1].total_seconds)\n      .slice(0, 10);\n    \n    for (const [app, stats] of sortedApps) {\n      const minutes = Math.floor(stats.total_seconds / 60);\n      outputText += `- ${app}: ${minutes}分 (${stats.count}回使用)\\n`;\n    }\n  }\n}\n\nreturn [{ \n  formattedManicTimeDataForAgent: outputText,\n  rawData: manicTimeData,\n  date: manicTimeData.date || new Date().toISOString().split('T')[0]\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        0
+      ],
+      "id": "ad0040f4-58ed-49c9-a05e-3c2ac11aa9ad",
+      "name": "JSONデータを整形"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=重要事項:もしデータがない場合は、データなしとだけ報告してください。 以下はPCのアプリケーション利用履歴です。履歴データは次の通りです：\n{{ $json.formattedManicTimeDataForAgent }}\n(内は指示内容です。出力データには含めないでください。)\n(このデータから、以下の日報テンプレートに従って日本語で日報を作成してください。\n日報は、自己の活動を客観的に振り返り、生産性向上や課題発見、翌日以降の計画立案に役立てることを目的とします。)\n\n\n\n(出力は次の行から始めてください。)\n## 1. 本日の活動ハイライト \n（ManicTimeのログから、特に時間を費やした活動や、特徴的な行動パターンを5-10行程度の深い要約をしてください。時間はできるだけ正確に積算してください。単なるアプリ使用時間の報告ではなく、何に取り組んでいたのかが推測できるような記述を心がけてください。） （一日のPC作業の合計時間を表示し、働き過ぎ等のコメントを残してください。）\n## 2. 主要な活動カテゴリと所要時間 \n（アプリケーション名だけでなく、ウィンドウタイトルや連続使用時間などから、ユーザーが行っていたと思われる主要な活動カテゴリを3～5つ程度に分類し、それぞれの活動に費やされたおおよその合計時間を記載してください。） \n## 3. アプリケーション利用時間 Top 5 \n（提供されたアプリケーション利用履歴から、利用時間が長い上位5つのアプリケーションを特定し、それぞれのアプリケーション名とおおよその合計利用時間（例: X時間Y分）をリスト形式で記載してください。）  \n## 4. 各時間ごとの作業内容 \n(ManicTimeのログから、各時間ごとの作業内容を要約して記載してください。0:00-1:00,1:00-2:00のように1時間ごとに並び替えて記載してください。作業が連続して存在しない場合は、その時間を次のようにまとめ、0:00-7:00:作業なし としてください。)  \n## 5. 振り返りとネクストアクション \n(自己の活動を客観的に分析したデータを各項目2~3行程度で記載してください。) \n*   今日の主な成果・達成できたこと:     \n    * \n*   課題や反省点、改善したいこと:    \n    * \n*   今日の活動で得た気付きや学び:     \n    * \n*   明日以降取り組むこと・目標:    \n    * \n*   その他特記事項:     \n    *",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9,
+      "position": [
+        544,
+        0
+      ],
+      "id": "201d51fe-ac80-4823-b3fb-ac66c523fe33",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        512,
+        224
+      ],
+      "id": "c5cb4a26-a788-4376-adb1-220122ac2610",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "yoEpkPiV7ZMLropq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/ibushimaru/ManicTime-DailyReport/contents/DailyReports/reports/{{ $json.date }}.md",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $credentials.token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        704,
+        0
+      ],
+      "id": "check-file-exists",
+      "name": "既存ファイルをチェック",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "7aDeWFaZP8DNcV5Z",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 前のノードから情報を取得\nconst aiOutput = $input.all()[0].json;\nconst checkResult = $node[\"既存ファイルをチェック\"].json;\n\n// Base64エンコード\nconst content = Buffer.from(aiOutput.output).toString('base64');\n\n// 既存ファイルがある場合はshaを取得\nlet sha = null;\nif (checkResult && checkResult.sha) {\n  sha = checkResult.sha;\n}\n\nreturn [{\n  json: {\n    message: `日報${sha ? '更新' : '追加'}: ${aiOutput.date}`,\n    content: content,\n    sha: sha,  // 既存ファイルの場合のみshaを含める\n    date: aiOutput.date,\n    isUpdate: !!sha\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        0
+      ],
+      "id": "prepare-github-data",
+      "name": "GitHub用データ準備"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.github.com/repos/ibushimaru/ManicTime-DailyReport/contents/DailyReports/reports/{{ $json.date }}.md",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $credentials.token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  const body = {\n    message: $json.message,\n    content: $json.content,\n    committer: {\n      name: \"n8n Bot\",\n      email: \"n8n@example.com\"\n    }\n  };\n  \n  // shaがある場合のみ含める\n  if ($json.sha) {\n    body.sha = $json.sha;\n  }\n  \n  return JSON.stringify(body);\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "573d7b53-97b6-4269-b41f-237ed83114a9",
+      "name": "GitHub に日報をアップロード",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "7aDeWFaZP8DNcV5Z",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ManicTimeの生データも含めてバックアップ用JSONファイルを作成\nconst items = $input.all();\nconst date = items[0].json.date || new Date().toISOString().split('T')[0];\nconst rawData = items[0].json.rawData || {};\n\n// バックアップ用のJSONデータ\nconst backupData = {\n  date: date,\n  generated_at: new Date().toISOString(),\n  total_hours: rawData.total_hours || 0,\n  activity_count: rawData.activity_count || 0,\n  app_count: rawData.app_count || 0,\n  category_stats: rawData.category_stats || {},\n  app_stats: rawData.app_stats || {},\n  activities: rawData.activities || []\n};\n\nreturn [{\n  json: {\n    filePath: `DailyReports/data/${date}.json`,\n    fileContent: JSON.stringify(backupData, null, 2),\n    commitMessage: `データバックアップ: ${date}`,\n    date: date,\n    content: Buffer.from(JSON.stringify(backupData, null, 2)).toString('base64')\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        -200
+      ],
+      "id": "backup-json-data",
+      "name": "バックアップデータ準備"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/ibushimaru/ManicTime-DailyReport/contents/{{ $json.filePath }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $credentials.token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        704,
+        -200
+      ],
+      "id": "check-json-exists",
+      "name": "既存JSONをチェック",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "7aDeWFaZP8DNcV5Z",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.github.com/repos/ibushimaru/ManicTime-DailyReport/contents/{{ $json.filePath }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $credentials.token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github.v3+json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \n  const checkResult = $node[\"既存JSONをチェック\"].json;\n  const body = {\n    message: $json.commitMessage,\n    content: $json.content,\n    committer: {\n      name: \"n8n Bot\",\n      email: \"n8n@example.com\"\n    }\n  };\n  \n  // 既存ファイルがある場合はshaを含める\n  if (checkResult && checkResult.sha) {\n    body.sha = checkResult.sha;\n  }\n  \n  return JSON.stringify(body);\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        864,
+        -200
+      ],
+      "id": "github-backup-json",
+      "name": "GitHub に JSONバックアップ",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "7aDeWFaZP8DNcV5Z",
+          "name": "GitHub account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "定期実行": {
+      "main": [
+        [
+          {
+            "node": "ManicTimeから当日データを取得",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ManicTimeから当日データを取得": {
+      "main": [
+        [
+          {
+            "node": "JSONデータを整形",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSONデータを整形": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "バックアップデータ準備",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "既存ファイルをチェック",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "既存ファイルをチェック": {
+      "main": [
+        [
+          {
+            "node": "GitHub用データ準備",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub用データ準備": {
+      "main": [
+        [
+          {
+            "node": "GitHub に日報をアップロード",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "バックアップデータ準備": {
+      "main": [
+        [
+          {
+            "node": "既存JSONをチェック",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "既存JSONをチェック": {
+      "main": [
+        [
+          {
+            "node": "GitHub に JSONバックアップ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "5674c530346acdb90a3848666b7a0c6135439f7b3516913a8178c2e49794dcec"
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

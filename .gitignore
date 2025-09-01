@@ -1,0 +1,27 @@
+# 認証トークン（機密情報）
+manictime_tokens.json
+
+# n8nデータ
+n8n_data/
+
+# macOSシステムファイル
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# エディタ
+.vscode/
+.idea/
+
+# Serena MCP
+.serena/
+
+# ログファイル
+*.log
+
+# 一時ファイル
+*.tmp
+*.bak

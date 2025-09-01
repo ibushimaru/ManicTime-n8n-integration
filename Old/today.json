@@ -1,0 +1,590 @@
+{
+  "date": "2025-09-01",
+  "total_seconds": 2943,
+  "total_hours": 0.82,
+  "activity_count": 66,
+  "app_count": 32,
+  "category_count": 5,
+  "activities": [
+    {
+      "name": "ミストトレインガールズ〜霧の世界の車窓から〜 X - FANZA GAMES",
+      "category": "SNS",
+      "start": "2025-09-01 00:00:04",
+      "duration_seconds": 84
+    },
+    {
+      "name": "applications_20250901_000117.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 00:01:28",
+      "duration_seconds": 11
+    },
+    {
+      "name": "app_stats_20250901_000127.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 00:01:39",
+      "duration_seconds": 21
+    },
+    {
+      "name": "ミストトレインガールズ〜霧の世界の車窓から〜 X - FANZA GAMES",
+      "category": "SNS",
+      "start": "2025-09-01 00:02:00",
+      "duration_seconds": 55
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 00:02:55",
+      "duration_seconds": 45
+    },
+    {
+      "name": "ミストトレインガールズ〜霧の世界の車窓から〜 X - FANZA GAMES",
+      "category": "SNS",
+      "start": "2025-09-01 00:03:40",
+      "duration_seconds": 50
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 00:04:30",
+      "duration_seconds": 8
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 00:04:38",
+      "duration_seconds": 16
+    },
+    {
+      "name": "applications_20250901_000117.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 00:04:54",
+      "duration_seconds": 18
+    },
+    {
+      "name": "ミストトレインガールズ〜霧の世界の車窓から〜 X - FANZA GAMES",
+      "category": "SNS",
+      "start": "2025-09-01 00:05:12",
+      "duration_seconds": 14
+    },
+    {
+      "name": "applications_20250901_000117.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 00:05:26",
+      "duration_seconds": 41
+    },
+    {
+      "name": "ミストトレインガールズ〜霧の世界の車窓から〜 X - FANZA GAMES",
+      "category": "SNS",
+      "start": "2025-09-01 00:06:07",
+      "duration_seconds": 112
+    },
+    {
+      "name": "applications_20250901_000117.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 00:07:59",
+      "duration_seconds": 13
+    },
+    {
+      "name": "applications_20250901_000813.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 00:08:12",
+      "duration_seconds": 77
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 00:09:29",
+      "duration_seconds": 12
+    },
+    {
+      "name": "applications_20250901_000933.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 00:09:41",
+      "duration_seconds": 127
+    },
+    {
+      "name": "app_stats_20250901_001034.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 00:11:48",
+      "duration_seconds": 7
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 00:11:55",
+      "duration_seconds": 20
+    },
+    {
+      "name": "applications_20250901_001017.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 00:12:15",
+      "duration_seconds": 6
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 00:12:21",
+      "duration_seconds": 83
+    },
+    {
+      "name": "記事の管理 | Zenn",
+      "category": "その他",
+      "start": "2025-09-01 00:13:44",
+      "duration_seconds": 7
+    },
+    {
+      "name": "Home / X",
+      "category": "SNS",
+      "start": "2025-09-01 00:13:51",
+      "duration_seconds": 93
+    },
+    {
+      "name": "◆渋乃屋◆「瑠璃の宝石」夏アニメだよ放送中！ on X: \"ちなみにナギさんのファッションショーですが、実は元ネタが原作に存在します。連載誌のハルタ100号記念の特別冊子に、「単行本未収録前提」で描いた短編。まさかアニメで使って頂けるとは思ってませんでしたｗ。またアニメと漫画では少し服のデザイン等が異なっています。\" / X",
+      "category": "SNS",
+      "start": "2025-09-01 00:15:24",
+      "duration_seconds": 8
+    },
+    {
+      "name": "◆渋乃屋◆「瑠璃の宝石」夏アニメだよ放送中！ (@Shibunoya) / X",
+      "category": "SNS",
+      "start": "2025-09-01 00:15:32",
+      "duration_seconds": 6
+    },
+    {
+      "name": "◆渋乃屋◆「瑠璃の宝石」夏アニメだよ放送中！ on X: \"ちなみにナギさんのファッションショーですが、実は元ネタが原作に存在します。連載誌のハルタ100号記念の特別冊子に、「単行本未収録前提」で描いた短編。まさかアニメで使って頂けるとは思ってませんでしたｗ。またアニメと漫画では少し服のデザイン等が異なっています。\" / X",
+      "category": "SNS",
+      "start": "2025-09-01 00:15:38",
+      "duration_seconds": 8
+    },
+    {
+      "name": "Home / X",
+      "category": "SNS",
+      "start": "2025-09-01 00:15:46",
+      "duration_seconds": 52
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 00:16:38",
+      "duration_seconds": 5
+    },
+    {
+      "name": "(1) Home / X",
+      "category": "SNS",
+      "start": "2025-09-01 00:16:43",
+      "duration_seconds": 100
+    },
+    {
+      "name": "Home / X",
+      "category": "SNS",
+      "start": "2025-09-01 00:18:23",
+      "duration_seconds": 40
+    },
+    {
+      "name": "意外と有りそうで無かった！トヨタ・ハイエースにアルファードのオラオラ顔を移植してみた！更にマセラティ・ギブリにメルセデスベンツのエンブレム？ | Creative Trend",
+      "category": "その他",
+      "start": "2025-09-01 00:19:03",
+      "duration_seconds": 12
+    },
+    {
+      "name": "Home / X",
+      "category": "SNS",
+      "start": "2025-09-01 00:19:15",
+      "duration_seconds": 18
+    },
+    {
+      "name": "ダウンロード",
+      "category": "その他",
+      "start": "2025-09-01 00:19:33",
+      "duration_seconds": 182
+    },
+    {
+      "name": "ミストトレインガールズ〜霧の世界の車窓から〜 X - FANZA GAMES",
+      "category": "SNS",
+      "start": "2025-09-01 00:22:35",
+      "duration_seconds": 415
+    },
+    {
+      "name": "#😀自己紹介 | AIエージェントユーザー会 - Discord",
+      "category": "コミュニケーション",
+      "start": "2025-09-01 00:29:30",
+      "duration_seconds": 18
+    },
+    {
+      "name": "通知 | ユーザー設定 - Discord",
+      "category": "コミュニケーション",
+      "start": "2025-09-01 00:29:48",
+      "duration_seconds": 14
+    },
+    {
+      "name": "Discord",
+      "category": "コミュニケーション",
+      "start": "2025-09-01 00:30:02",
+      "duration_seconds": 6
+    },
+    {
+      "name": "ミストトレインガールズ〜霧の世界の車窓から〜 X - FANZA GAMES",
+      "category": "SNS",
+      "start": "2025-09-01 00:30:08",
+      "duration_seconds": 29
+    },
+    {
+      "name": "Discord",
+      "category": "コミュニケーション",
+      "start": "2025-09-01 00:30:37",
+      "duration_seconds": 5
+    },
+    {
+      "name": "ソフトウェアアップデート",
+      "category": "その他",
+      "start": "2025-09-01 00:30:42",
+      "duration_seconds": 17
+    },
+    {
+      "name": "ソフトウェアアップデート",
+      "category": "その他",
+      "start": "2025-09-01 07:48:48",
+      "duration_seconds": 16
+    },
+    {
+      "name": "Home / X",
+      "category": "SNS",
+      "start": "2025-09-01 07:49:04",
+      "duration_seconds": 73
+    },
+    {
+      "name": "#😀自己紹介 | AIエージェントユーザー会 - Discord",
+      "category": "コミュニケーション",
+      "start": "2025-09-01 07:50:17",
+      "duration_seconds": 12
+    },
+    {
+      "name": "applications_20250901_001017.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 07:50:29",
+      "duration_seconds": 53
+    },
+    {
+      "name": "Home / X",
+      "category": "SNS",
+      "start": "2025-09-01 07:51:22",
+      "duration_seconds": 140
+    },
+    {
+      "name": "applications_20250901_075323.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 07:53:42",
+      "duration_seconds": 5
+    },
+    {
+      "name": "applications_20250901_075314.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 07:53:47",
+      "duration_seconds": 5
+    },
+    {
+      "name": "applications_20250831.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 07:53:52",
+      "duration_seconds": 61
+    },
+    {
+      "name": "app_stats_20250901_075447.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 07:54:53",
+      "duration_seconds": 88
+    },
+    {
+      "name": "applications_20250831.csv — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 07:56:21",
+      "duration_seconds": 11
+    },
+    {
+      "name": "新しいタブ",
+      "category": "その他",
+      "start": "2025-09-01 07:56:32",
+      "duration_seconds": 5
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 07:56:37",
+      "duration_seconds": 12
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 07:56:49",
+      "duration_seconds": 66
+    },
+    {
+      "name": "Google Gemini",
+      "category": "その他",
+      "start": "2025-09-01 08:19:24",
+      "duration_seconds": 23
+    },
+    {
+      "name": "新しいタブ",
+      "category": "その他",
+      "start": "2025-09-01 08:19:47",
+      "duration_seconds": 5
+    },
+    {
+      "name": "Airplay 音だけ - Google 検索",
+      "category": "その他",
+      "start": "2025-09-01 08:19:52",
+      "duration_seconds": 9
+    },
+    {
+      "name": "動画を再生時に音声のみをairplay… - Apple コミュニティ",
+      "category": "その他",
+      "start": "2025-09-01 08:20:01",
+      "duration_seconds": 15
+    },
+    {
+      "name": "Airplay 音だけ - Google 検索",
+      "category": "その他",
+      "start": "2025-09-01 08:20:16",
+      "duration_seconds": 15
+    },
+    {
+      "name": "AirPlayミラーリングで音声だけヘッドフォン出力",
+      "category": "その他",
+      "start": "2025-09-01 08:20:31",
+      "duration_seconds": 36
+    },
+    {
+      "name": "AirPlayでオーディオをストリーミングする - Apple サポート (日本)",
+      "category": "その他",
+      "start": "2025-09-01 08:21:07",
+      "duration_seconds": 99
+    },
+    {
+      "name": "manictime_tokens.json — claude-workspace",
+      "category": "生産性",
+      "start": "2025-09-01 08:22:46",
+      "duration_seconds": 5
+    },
+    {
+      "name": "README.md — claude-workspace",
+      "category": "その他",
+      "start": "2025-09-01 08:22:51",
+      "duration_seconds": 22
+    },
+    {
+      "name": "manictime.py — claude-workspace",
+      "category": "生産性",
+      "start": "2025-09-01 08:23:13",
+      "duration_seconds": 91
+    },
+    {
+      "name": "AirPlayでオーディオをストリーミングする - Apple サポート (日本)",
+      "category": "その他",
+      "start": "2025-09-01 08:24:44",
+      "duration_seconds": 111
+    },
+    {
+      "name": "新しいタブ",
+      "category": "その他",
+      "start": "2025-09-01 08:26:35",
+      "duration_seconds": 8
+    },
+    {
+      "name": "n8nをローカル環境(Docker)でサクッと動かしてみよう！",
+      "category": "開発",
+      "start": "2025-09-01 08:26:43",
+      "duration_seconds": 50
+    },
+    {
+      "name": "manictime.py — claude-workspace",
+      "category": "生産性",
+      "start": "2025-09-01 08:27:33",
+      "duration_seconds": 52
+    }
+  ],
+  "app_stats": {
+    "ミストトレインガールズ〜霧の世界の車窓から〜 X - FANZA GAMES": {
+      "total_seconds": 759,
+      "count": 7,
+      "category": "SNS"
+    },
+    "applications_20250901_000117.csv — claude-workspace": {
+      "total_seconds": 83,
+      "count": 4,
+      "category": "その他"
+    },
+    "app_stats_20250901_000127.csv — claude-workspace": {
+      "total_seconds": 21,
+      "count": 1,
+      "category": "その他"
+    },
+    "Google Gemini": {
+      "total_seconds": 290,
+      "count": 10,
+      "category": "その他"
+    },
+    "applications_20250901_000813.csv — claude-workspace": {
+      "total_seconds": 77,
+      "count": 1,
+      "category": "その他"
+    },
+    "applications_20250901_000933.csv — claude-workspace": {
+      "total_seconds": 127,
+      "count": 1,
+      "category": "その他"
+    },
+    "app_stats_20250901_001034.csv — claude-workspace": {
+      "total_seconds": 7,
+      "count": 1,
+      "category": "その他"
+    },
+    "applications_20250901_001017.csv — claude-workspace": {
+      "total_seconds": 59,
+      "count": 2,
+      "category": "その他"
+    },
+    "記事の管理 | Zenn": {
+      "total_seconds": 7,
+      "count": 1,
+      "category": "その他"
+    },
+    "Home / X": {
+      "total_seconds": 416,
+      "count": 6,
+      "category": "SNS"
+    },
+    "◆渋乃屋◆「瑠璃の宝石」夏アニメだよ放送中！ on X: \"ちなみにナギさんのファッションショーですが、実は元ネタが原作に存在します。連載誌のハルタ100号記念の特別冊子に、「単行本未収録前提」で描いた短編。まさかアニメで使って頂けるとは思ってませんでしたｗ。またアニメと漫画では少し服のデザイン等が異なっています。\" / X": {
+      "total_seconds": 16,
+      "count": 2,
+      "category": "SNS"
+    },
+    "◆渋乃屋◆「瑠璃の宝石」夏アニメだよ放送中！ (@Shibunoya) / X": {
+      "total_seconds": 6,
+      "count": 1,
+      "category": "SNS"
+    },
+    "(1) Home / X": {
+      "total_seconds": 100,
+      "count": 1,
+      "category": "SNS"
+    },
+    "意外と有りそうで無かった！トヨタ・ハイエースにアルファードのオラオラ顔を移植してみた！更にマセラティ・ギブリにメルセデスベンツのエンブレム？ | Creative Trend": {
+      "total_seconds": 12,
+      "count": 1,
+      "category": "その他"
+    },
+    "ダウンロード": {
+      "total_seconds": 182,
+      "count": 1,
+      "category": "その他"
+    },
+    "#😀自己紹介 | AIエージェントユーザー会 - Discord": {
+      "total_seconds": 30,
+      "count": 2,
+      "category": "コミュニケーション"
+    },
+    "通知 | ユーザー設定 - Discord": {
+      "total_seconds": 14,
+      "count": 1,
+      "category": "コミュニケーション"
+    },
+    "Discord": {
+      "total_seconds": 11,
+      "count": 2,
+      "category": "コミュニケーション"
+    },
+    "ソフトウェアアップデート": {
+      "total_seconds": 33,
+      "count": 2,
+      "category": "その他"
+    },
+    "applications_20250901_075323.csv — claude-workspace": {
+      "total_seconds": 5,
+      "count": 1,
+      "category": "その他"
+    },
+    "applications_20250901_075314.csv — claude-workspace": {
+      "total_seconds": 5,
+      "count": 1,
+      "category": "その他"
+    },
+    "applications_20250831.csv — claude-workspace": {
+      "total_seconds": 72,
+      "count": 2,
+      "category": "その他"
+    },
+    "app_stats_20250901_075447.csv — claude-workspace": {
+      "total_seconds": 88,
+      "count": 1,
+      "category": "その他"
+    },
+    "新しいタブ": {
+      "total_seconds": 18,
+      "count": 3,
+      "category": "その他"
+    },
+    "Airplay 音だけ - Google 検索": {
+      "total_seconds": 24,
+      "count": 2,
+      "category": "その他"
+    },
+    "動画を再生時に音声のみをairplay… - Apple コミュニティ": {
+      "total_seconds": 15,
+      "count": 1,
+      "category": "その他"
+    },
+    "AirPlayミラーリングで音声だけヘッドフォン出力": {
+      "total_seconds": 36,
+      "count": 1,
+      "category": "その他"
+    },
+    "AirPlayでオーディオをストリーミングする - Apple サポート (日本)": {
+      "total_seconds": 210,
+      "count": 2,
+      "category": "その他"
+    },
+    "manictime_tokens.json — claude-workspace": {
+      "total_seconds": 5,
+      "count": 1,
+      "category": "生産性"
+    },
+    "README.md — claude-workspace": {
+      "total_seconds": 22,
+      "count": 1,
+      "category": "その他"
+    },
+    "manictime.py — claude-workspace": {
+      "total_seconds": 143,
+      "count": 2,
+      "category": "生産性"
+    },
+    "n8nをローカル環境(Docker)でサクッと動かしてみよう！": {
+      "total_seconds": 50,
+      "count": 1,
+      "category": "開発"
+    }
+  },
+  "category_stats": {
+    "SNS": {
+      "total_seconds": 1297,
+      "count": 17
+    },
+    "その他": {
+      "total_seconds": 1393,
+      "count": 40
+    },
+    "コミュニケーション": {
+      "total_seconds": 55,
+      "count": 5
+    },
+    "生産性": {
+      "total_seconds": 148,
+      "count": 3
+    },
+    "開発": {
+      "total_seconds": 50,
+      "count": 1
+    }
+  }
+}

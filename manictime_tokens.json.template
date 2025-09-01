@@ -1,0 +1,25 @@
+{
+  "tokens": {
+    "access_token": "YOUR_ACCESS_TOKEN_HERE",
+    "refresh_token": "YOUR_REFRESH_TOKEN_HERE",
+    "token_type": "Bearer",
+    "expires_in": 3600,
+    "scope": "read"
+  },
+  "client_id": "YOUR_CLIENT_ID_HERE",
+  "timestamp": "2025-01-01T00:00:00.000000"
+}
+
+<!-- 
+ManicTime認証トークン設定方法:
+
+1. ManicTime Cloudにログイン: https://app.manictime.com/
+2. Settings → API → Create new application
+3. 以下を設定:
+   - Application name: n8n Integration
+   - Redirect URI: http://localhost:8080/callback
+4. Client IDとClient Secretを取得
+5. manictime.pyを実行して認証:
+   python3 manictime.py auth
+6. 生成されたmanictime_tokens.jsonをこのテンプレートと置き換え
+-->
