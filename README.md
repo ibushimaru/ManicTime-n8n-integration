@@ -13,12 +13,15 @@ ManicTimeのPC利用データから業務時間の日報を自動生成し、Git
 
 ### 1. ManicTime Cloud設定
 
-1. [ManicTime Cloud](https://app.manictime.com/)にログイン
-2. Settings → API → Create new application
+1. [ManicTime Cloud](https://cloud.manictime.com/)にログイン
+2. Settings → Applications → Register new application
 3. 以下を設定:
    - Application name: `n8n Integration`
    - Redirect URI: `http://localhost:8080/callback`
+   - Grant types: Authorization Code + PKCE
 4. Client IDとClient Secretを保存
+
+詳細は[公式APIドキュメント](https://docs.manictime.com/server/api/cloud-authentication)を参照
 
 ### 2. 認証トークンの取得
 
@@ -26,8 +29,8 @@ ManicTimeのPC利用データから業務時間の日報を自動生成し、Git
 # トークンテンプレートをコピー
 cp manictime_tokens.json.template manictime_tokens.json
 
-# 認証スクリプトを実行（別途manictime.pyが必要）
-python3 manictime.py auth
+# ManicTime Cloudで認証を実行してトークンを取得
+# 詳細: https://github.com/manictime/manictime-api-client
 ```
 
 ### 3. n8n設定
@@ -109,8 +112,6 @@ python3 manictime_n8n.py --days-ago 0
 | `manictime_n8n.py` | ManicTimeデータ取得スクリプト |
 | `n8n-workflow-complete-with-filter.json` | n8nワークフロー定義 |
 | `manictime_tokens.json.template` | 認証トークンのテンプレート |
-| `n8n_setup.md` | n8n詳細設定ガイド |
-| `n8n-github-setup.md` | GitHub連携詳細ガイド |
 
 ## カスタマイズ
 
@@ -138,8 +139,8 @@ AI Agentノードのプロンプトを編集して、日報の形式をカスタ
 # トークンファイルの存在確認
 ls -la manictime_tokens.json
 
-# トークンの再取得
-python3 manictime.py auth
+# トークンの再取得（ManicTime API Clientを使用）
+# https://github.com/manictime/manictime-api-client
 ```
 
 ### データが取得できない
